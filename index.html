@@ -11,7 +11,7 @@
 <title>Willem & Kim — Italy 2026</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { font-family: 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif; background: #FAF6F1; overscroll-behavior: none; }
+  body { font-family: Georgia,'Palatino Linotype','Book Antiqua',Palatino,serif; background: #FAF6F1; overscroll-behavior: none; }
   #root { height: 100vh; height: 100dvh; }
   ::-webkit-scrollbar { display: none; }
   button { -webkit-appearance: none; }
@@ -32,7 +32,7 @@ const { useState, useRef, useEffect } = React;
 const gm = (n, c) => `https://www.google.com/maps/search/${encodeURIComponent(n + " " + c)}`;
 
 /* ── Design tokens ── */
-const C = { sage: "#B8C5B9", orange: "#E8913A", mauve: "#B8A0A8", dark: "#2A2A2A", sand: "#E8B88A", cream: "#FAF6F1", white: "#fff", muted: "#7A7068" };
+const C = { sage: "#B8C5B9", orange: "#E8913A", mauve: "#B8A0A8", dark: "#1A1A1A", sand: "#E8B88A", cream: "#FAF6F1", white: "#fff", muted: "#3D3D3D" };
 
 /* ── SVG line icons (hand-drawn style, rounded) ── */
 const sv = (d, s = 20) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
@@ -73,13 +73,13 @@ const Icon = ({ name, size = 18, color = "currentColor" }) => {
 };
 
 function Pin({ children, city, name }) {
-  return <a href={gm(name || children, city || "")} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 8, background: C.white, border: `1.5px solid ${C.sage}`, borderRadius: 14, padding: "10px 16px", margin: "5px 0", fontSize: 16, fontWeight: 700, color: C.dark, textDecoration: "none" }}><span style={{ width: 28, height: 28, borderRadius: 14, background: C.orange, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: C.white }}><Icon name="📍" size={14} /></span> {children} <span style={{ marginLeft: "auto", fontSize: 13, color: C.orange, fontWeight: 800 }}>↗</span></a>;
+  return <a href={gm(name || children, city || "")} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 8, background: C.white, border: `1.5px solid ${C.sage}`, borderRadius: 14, padding: "10px 16px", margin: "5px 0", fontSize: 18, fontWeight: 700, color: C.dark, textDecoration: "none" }}><span style={{ width: 28, height: 28, borderRadius: 14, background: C.orange, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: C.white }}><Icon name="📍" size={14} /></span> {children} <span style={{ marginLeft: "auto", fontSize: 13, color: C.orange, fontWeight: 800 }}>↗</span></a>;
 }
 function H({ icon, children, sub }) {
-  return <div style={{ marginTop: 32, marginBottom: 10 }}><div style={{ display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 38, height: 38, borderRadius: 19, background: C.sage, display: "flex", alignItems: "center", justifyContent: "center", color: C.dark, flexShrink: 0 }}><Icon name={icon} size={20} /></span><h3 style={{ fontSize: 17, fontWeight: 800, color: C.dark, margin: 0, fontFamily: "system-ui,sans-serif", textTransform: "uppercase", letterSpacing: .6 }}>{children}</h3></div>{sub && <div style={{ fontSize: 14, color: C.muted, marginTop: 5, marginLeft: 48, fontFamily: "system-ui,sans-serif" }}>{sub}</div>}</div>;
+  return <div style={{ marginTop: 32, marginBottom: 10 }}><div style={{ display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 38, height: 38, borderRadius: 19, background: C.sage, display: "flex", alignItems: "center", justifyContent: "center", color: C.dark, flexShrink: 0 }}><Icon name={icon} size={20} /></span><h3 style={{ fontSize: 19, fontWeight: 800, color: C.dark, margin: 0, fontFamily: "system-ui,sans-serif", textTransform: "uppercase", letterSpacing: .6 }}>{children}</h3></div>{sub && <div style={{ fontSize: 16, color: C.muted, marginTop: 5, marginLeft: 48, fontFamily: "system-ui,sans-serif" }}>{sub}</div>}</div>;
 }
 function R({ n, d, p, c }) {
-  return <div style={{ background: C.white, borderRadius: 12, padding: "12px 16px", marginBottom: 7, border: `1px solid ${C.sage}40` }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><a href={gm(n, c)} target="_blank" rel="noopener" style={{ fontWeight: 700, fontSize: 16, color: C.dark, textDecoration: "none" }}>{n} <span style={{ color: C.orange }}>↗</span></a><span style={{ fontSize: 14, color: C.orange, fontWeight: 800, whiteSpace: "nowrap", marginLeft: 8 }}>{p}</span></div><p style={{ fontSize: 14, color: C.muted, margin: "4px 0 0", lineHeight: 1.5 }}>{d}</p></div>;
+  return <div style={{ background: C.white, borderRadius: 12, padding: "12px 16px", marginBottom: 7, border: `1px solid ${C.sage}40` }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><a href={gm(n, c)} target="_blank" rel="noopener" style={{ fontWeight: 700, fontSize: 18, color: C.dark, textDecoration: "none" }}>{n} <span style={{ color: C.orange }}>↗</span></a><span style={{ fontSize: 16, color: C.orange, fontWeight: 800, whiteSpace: "nowrap", marginLeft: 8 }}>{p}</span></div><p style={{ fontSize: 16, color: C.muted, margin: "4px 0 0", lineHeight: 1.5 }}>{d}</p></div>;
 }
 function Meal({ type, items }) {
   const [open, setOpen] = useState(false);
@@ -87,10 +87,10 @@ function Meal({ type, items }) {
   const bg = isL ? "#FDF6EC" : `${C.sage}20`;
   const accent = isL ? C.orange : C.mauve;
   const ic = isL ? "☀️" : "🌙";
-  return <div style={{ marginTop: 18, marginBottom: 8 }}><button onClick={() => setOpen(!open)} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", background: bg, border: `1.5px solid ${accent}40`, borderRadius: 14, padding: "14px 16px", cursor: "pointer", fontFamily: "inherit" }}><span style={{ width: 36, height: 36, borderRadius: 18, background: accent, display: "flex", alignItems: "center", justifyContent: "center", color: C.white }}><Icon name={ic} size={18} /></span><div style={{ flex: 1, textAlign: "left" }}><div style={{ fontFamily: "system-ui,sans-serif", fontSize: 15, fontWeight: 700, color: C.dark }}>{isL ? "LUNCH" : "DINER"} — {items.length} TIPS</div></div><span style={{ fontSize: 18, color: accent, fontWeight: 800 }}>{open ? "▾" : "▸"}</span></button>{open && <div style={{ marginTop: 8 }}>{items.map((r, i) => <R key={i} {...r} />)}</div>}</div>;
+  return <div style={{ marginTop: 18, marginBottom: 8 }}><button onClick={() => setOpen(!open)} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", background: bg, border: `1.5px solid ${accent}40`, borderRadius: 14, padding: "14px 16px", cursor: "pointer", fontFamily: "inherit" }}><span style={{ width: 36, height: 36, borderRadius: 18, background: accent, display: "flex", alignItems: "center", justifyContent: "center", color: C.white }}><Icon name={ic} size={18} /></span><div style={{ flex: 1, textAlign: "left" }}><div style={{ fontFamily: "system-ui,sans-serif", fontSize: 17, fontWeight: 700, color: C.dark }}>{isL ? "LUNCH" : "DINER"} — {items.length} TIPS</div></div><span style={{ fontSize: 18, color: accent, fontWeight: 800 }}>{open ? "▾" : "▸"}</span></button>{open && <div style={{ marginTop: 8 }}>{items.map((r, i) => <R key={i} {...r} />)}</div>}</div>;
 }
 function Stay({ icon, address, city }) {
-  return <a href={gm(address, city)} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 12, background: `${C.sand}30`, borderRadius: 14, padding: "12px 16px", marginBottom: 20, textDecoration: "none", border: `1.5px solid ${C.sand}60` }}><span style={{ width: 40, height: 40, borderRadius: 20, background: C.orange, display: "flex", alignItems: "center", justifyContent: "center", color: C.white }}><Icon name="🏠" size={20} /></span><div><div style={{ fontFamily: "system-ui,sans-serif", fontSize: 12, fontWeight: 700, color: C.orange, textTransform: "uppercase", letterSpacing: 1 }}>Jullie verblijf</div><div style={{ fontSize: 15, color: C.dark, fontWeight: 600, lineHeight: 1.4, marginTop: 2 }}>{address}</div></div><span style={{ marginLeft: "auto", fontSize: 14, color: C.orange }}>↗</span></a>;
+  return <a href={gm(address, city)} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 12, background: `${C.sand}30`, borderRadius: 14, padding: "12px 16px", marginBottom: 20, textDecoration: "none", border: `1.5px solid ${C.sand}60` }}><span style={{ width: 40, height: 40, borderRadius: 20, background: C.orange, display: "flex", alignItems: "center", justifyContent: "center", color: C.white }}><Icon name="🏠" size={20} /></span><div><div style={{ fontFamily: "system-ui,sans-serif", fontSize: 12, fontWeight: 700, color: C.orange, textTransform: "uppercase", letterSpacing: 1 }}>Jullie verblijf</div><div style={{ fontSize: 17, color: C.dark, fontWeight: 600, lineHeight: 1.4, marginTop: 2 }}>{address}</div></div><span style={{ marginLeft: "auto", fontSize: 14, color: C.orange }}>↗</span></a>;
 }
 const STAYS = { rome: { icon: "🏠", address: "Hotel Elite, Via Francesco Crispi 47, Roma", city: "Roma" }, napoli: { icon: "🏠", address: "Vico Gagliani a Santa Chiara 2, Napels", city: "Napoli Centro Storico" }, vietri: { icon: "🏠", address: "Via Osvaldo Costabile 4, Vietri sul Mare", city: "Vietri sul Mare" } };
 const vD = [{ n: "Re Mauri", d: "Zeezicht, vis, Campaanse wijn.", p: "€25–40", c: "Vietri sul Mare" },{ n: "Lucia 34", d: "Lokaal geheim, door buurtbewoners aanbevolen.", p: "€18–30", c: "Vietri sul Mare" },{ n: "Acqua Ramina", d: "Modern, creatief, zeezicht.", p: "€20–35", c: "Vietri sul Mare" },{ n: "Ristorante Dal Pescatore", d: "Aan het strand, zeevruchtenpasta.", p: "€15–25", c: "Vietri sul Mare" },{ n: "Pizzeria Da Giggino", d: "Casual pizza aan het plein.", p: "€8–14", c: "Vietri sul Mare" }];
@@ -332,7 +332,7 @@ function App() {
           <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "0 24px 30px" }}>
             {/* Flag + title */}
             <div style={{ fontSize: 42, marginBottom: 4 }}>🇮🇹</div>
-            <h1 style={{ fontSize: 32, fontWeight: 800, color: C.white, margin: "0 0 6px", lineHeight: 1.15, fontFamily: "'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" }}>
+            <h1 style={{ fontSize: 32, fontWeight: 800, color: C.white, margin: "0 0 6px", lineHeight: 1.15, fontFamily: "Georgia,'Palatino Linotype','Book Antiqua',Palatino,serif" }}>
               Willem & Kim<br/>on tour in Italy
             </h1>
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", margin: "0 0 28px", lineHeight: 1.4 }}>
@@ -357,7 +357,7 @@ function App() {
   // ─── OVERVIEW PAGE ───
   if (view === "overview") {
     return (
-      <div style={{ fontFamily: "'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif", background: C.cream, height: "100vh", maxWidth: 520, margin: "0 auto", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+      <div style={{ fontFamily: "Georgia,'Palatino Linotype','Book Antiqua',Palatino,serif", background: C.cream, height: "100vh", maxWidth: 520, margin: "0 auto", display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <div style={{ background: `linear-gradient(135deg, ${C.sage}, ${C.mauve})`, padding: "24px 20px 20px", color: C.dark, flexShrink: 0 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ fontFamily: "system-ui,sans-serif", fontSize: 11, letterSpacing: 2, textTransform: "uppercase", opacity: .5 }}>Italië · juni 2026</div>
@@ -378,9 +378,9 @@ function App() {
                   <Icon name={day.badge?.split(" ")[0]} size={28} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontFamily: "system-ui,sans-serif", fontSize: 14, color: C.muted, fontWeight: 600 }}>{day.date}</div>
-                  <div style={{ fontSize: 21, fontWeight: 800, color: C.dark, lineHeight: 1.3, marginTop: 4 }}>{day.title}</div>
-                  <div style={{ fontSize: 17, color: C.muted, lineHeight: 1.6, marginTop: 8 }}>{sum}</div>
+                  <div style={{ fontFamily: "system-ui,sans-serif", fontSize: 16, color: C.muted, fontWeight: 600 }}>{day.date}</div>
+                  <div style={{ fontSize: 23, fontWeight: 800, color: C.dark, lineHeight: 1.3, marginTop: 4 }}>{day.title}</div>
+                  <div style={{ fontSize: 18, color: C.muted, lineHeight: 1.6, marginTop: 8 }}>{sum}</div>
                 </div>
                 <span style={{ flex: "0 0 auto", fontSize: 22, color: C.orange, marginTop: 8, fontWeight: 800 }}>›</span>
               </button>
@@ -397,14 +397,14 @@ function App() {
   const stay = d.stay ? STAYS[d.stay] : null;
 
   return (
-    <div style={{ fontFamily: "'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif", background: C.cream, height: "100vh", maxWidth: 520, margin: "0 auto", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+    <div style={{ fontFamily: "Georgia,'Palatino Linotype','Book Antiqua',Palatino,serif", background: C.cream, height: "100vh", maxWidth: 520, margin: "0 auto", display: "flex", flexDirection: "column", overflow: "hidden" }}>
       {/* Header */}
       <div style={{ background: isTr ? `linear-gradient(135deg, ${C.sage}, ${C.mauve})` : `linear-gradient(135deg, ${C.orange}, ${C.sand})`, padding: "18px 18px 16px", flexShrink: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ fontFamily: "system-ui,sans-serif", fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: C.dark, opacity: .5 }}>{d.date}</div>
           <button onClick={() => setView("splash")} style={{ background: "rgba(42,42,42,0.15)", border: "none", borderRadius: 12, padding: "8px 14px", cursor: "pointer", color: C.white, display: "flex", alignItems: "center" }}><Icon name="🏠" size={20} /></button>
         </div>
-        <div style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.2, marginTop: 6, color: C.dark }}>{d.title}</div>
+        <div style={{ fontSize: 32, fontWeight: 800, lineHeight: 1.2, marginTop: 6, color: C.dark }}>{d.title}</div>
         <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
           {view > 0 ? <button onClick={() => setView(view - 1)} style={{ flex: 1, background: "rgba(255,255,255,0.35)", border: "none", borderRadius: 12, padding: "10px 0", cursor: "pointer", fontFamily: "system-ui,sans-serif", fontSize: 15, color: C.dark, fontWeight: 700 }}>← vorige dag</button> : <div style={{ flex: 1 }} />}
           {view < DAYS.length - 1 ? <button onClick={() => setView(view + 1)} style={{ flex: 1, background: "rgba(255,255,255,0.5)", border: "none", borderRadius: 12, padding: "10px 0", cursor: "pointer", fontFamily: "system-ui,sans-serif", fontSize: 15, color: C.dark, fontWeight: 700 }}>volgende dag →</button> : <div style={{ flex: 1 }} />}
@@ -416,7 +416,7 @@ function App() {
         {stay && <Stay {...stay} />}
 
         {d.flow?.map((block, i) => {
-          if (block.t === "s") return <div key={i}><H icon={block.icon} sub={block.sub}>{block.h}</H><div style={{ fontSize: 19, lineHeight: 1.78, color: "#2A2118" }}>{block.b}</div></div>;
+          if (block.t === "s") return <div key={i}><H icon={block.icon} sub={block.sub}>{block.h}</H><div style={{ fontSize: 21, lineHeight: 1.8, color: C.dark }}>{block.b}</div></div>;
           if (block.t === "l") return <Meal key={i} type="lunch" items={block.items} />;
           if (block.t === "d") return <Meal key={i} type="dinner" items={block.items} />;
           return null;
@@ -424,9 +424,9 @@ function App() {
 
         {/* Navigation footer */}
         <div style={{ display: "flex", gap: 8, marginTop: 40, justifyContent: "center" }}>
-          {view > 0 && <button onClick={() => setView(view - 1)} style={{ background: C.white, border: `1.5px solid ${C.sage}`, borderRadius: 100, padding: "11px 20px", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "system-ui,sans-serif", color: C.dark }}>← vorige</button>}
-          <button onClick={() => setView("splash")} style={{ background: C.white, border: `1.5px solid ${C.sage}`, borderRadius: 100, padding: "11px 20px", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "system-ui,sans-serif", color: C.muted }}>home</button>
-          {view < DAYS.length - 1 && <button onClick={() => setView(view + 1)} style={{ background: C.orange, border: "none", borderRadius: 100, padding: "11px 20px", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "system-ui,sans-serif", color: C.white }}>volgende →</button>}
+          {view > 0 && <button onClick={() => setView(view - 1)} style={{ background: C.white, border: `1.5px solid ${C.sage}`, borderRadius: 100, padding: "11px 20px", fontSize: 17, fontWeight: 700, cursor: "pointer", fontFamily: "system-ui,sans-serif", color: C.dark }}>← vorige</button>}
+          <button onClick={() => setView("splash")} style={{ background: C.white, border: `1.5px solid ${C.sage}`, borderRadius: 100, padding: "11px 20px", fontSize: 17, fontWeight: 700, cursor: "pointer", fontFamily: "system-ui,sans-serif", color: C.muted }}>home</button>
+          {view < DAYS.length - 1 && <button onClick={() => setView(view + 1)} style={{ background: C.orange, border: "none", borderRadius: 100, padding: "11px 20px", fontSize: 17, fontWeight: 700, cursor: "pointer", fontFamily: "system-ui,sans-serif", color: C.white }}>volgende →</button>}
         </div>
 
         {view === DAYS.length - 1 && <p style={{ textAlign: "center", marginTop: 28, fontSize: 24, fontStyle: "italic", color: C.orange }}>Buon viaggio! 🇮🇹</p>}
