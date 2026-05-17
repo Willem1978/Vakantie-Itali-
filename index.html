@@ -92,7 +92,7 @@ function Meal({ type, items }) {
 function Stay({ icon, address, city }) {
   return <a href={gm(address, city)} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 12, background: `${C.sand}30`, borderRadius: 14, padding: "12px 16px", marginBottom: 20, textDecoration: "none", border: `1.5px solid ${C.sand}60` }}><span style={{ width: 40, height: 40, borderRadius: 20, background: C.orange, display: "flex", alignItems: "center", justifyContent: "center", color: C.white }}><Icon name="🏠" size={20} /></span><div><div style={{ fontFamily: "system-ui,sans-serif", fontSize: 12, fontWeight: 700, color: C.orange, textTransform: "uppercase", letterSpacing: 1 }}>Jullie verblijf</div><div style={{ fontSize: 15, color: C.dark, fontWeight: 600, lineHeight: 1.4, marginTop: 2 }}>{address}</div></div><span style={{ marginLeft: "auto", fontSize: 14, color: C.orange }}>↗</span></a>;
 }
-const STAYS = { rome: { icon: "🏠", address: "Centrum Rome", city: "Roma Centro Storico" }, napoli: { icon: "🏠", address: "Vico Gagliani a Santa Chiara 2, Napels", city: "Napoli Centro Storico" }, vietri: { icon: "🏠", address: "Via Osvaldo Costabile 4, Vietri sul Mare", city: "Vietri sul Mare" } };
+const STAYS = { rome: { icon: "🏠", address: "Hotel Elite, Via Francesco Crispi 47, Roma", city: "Roma" }, napoli: { icon: "🏠", address: "Vico Gagliani a Santa Chiara 2, Napels", city: "Napoli Centro Storico" }, vietri: { icon: "🏠", address: "Via Osvaldo Costabile 4, Vietri sul Mare", city: "Vietri sul Mare" } };
 const vD = [{ n: "Re Mauri", d: "Zeezicht, vis, Campaanse wijn.", p: "€25–40", c: "Vietri sul Mare" },{ n: "Lucia 34", d: "Lokaal geheim, door buurtbewoners aanbevolen.", p: "€18–30", c: "Vietri sul Mare" },{ n: "Acqua Ramina", d: "Modern, creatief, zeezicht.", p: "€20–35", c: "Vietri sul Mare" },{ n: "Ristorante Dal Pescatore", d: "Aan het strand, zeevruchtenpasta.", p: "€15–25", c: "Vietri sul Mare" },{ n: "Pizzeria Da Giggino", d: "Casual pizza aan het plein.", p: "€8–14", c: "Vietri sul Mare" }];
 
 const DAYS = [
@@ -102,10 +102,13 @@ const DAYS = [
 <p><strong>🚂 Treinkaartjes Rome vliegveld → centrum</strong> — Leonardo Express, Fiumicino → Roma Termini. €14 p.p., 32 min. Boek via Trenitalia of koop ter plekke.</p>
 <a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 6, background: "#fff", border: "1px solid #D4C4A8", borderRadius: 10, padding: "8px 14px", margin: "4px 0", fontSize: 15, fontWeight: 700, color: "#1B6B7D", textDecoration: "none" }}><span style={{ fontSize: 14 }}>🔗</span> Trenitalia.com — boek hier <span style={{ marginLeft: "auto", fontSize: 12, opacity: .4 }}>↗</span></a>
 <Pin city="Roma" name="Leonardo Express Roma Termini">Leonardo Express</Pin>
-<p><strong>🚗 Huurauto</strong> — Ophalen in Napoli, 10 juni. Inleveren Rome Fiumicino, 20 juni. Let op: kies een klein model (smalle kustweg!). Check of one-way fee erbij zit. Verplicht: creditcard op naam van bestuurder.</p>
+<p><strong>🚗 Huurauto</strong> — Ophalen: woensdag 10 juni, 12:00, bij Napels Centraal Station Garibaldi. Adres: Corso Meridionale 60/62, Napoli 80143. Inleveren: zaterdag 20 juni, uiterlijk 12:40, bij Rome Fiumicino. Adres: Via dell'Aeroporto di Fiumicino, 00054. Let op: kies een klein model (smalle kustweg!). Check of one-way fee erbij zit. Verplicht: creditcard op naam van bestuurder.</p>
+<Pin city="Napoli" name="Corso Meridionale 60 Napoli Stazione Garibaldi">Ophalen: Station Garibaldi Napoli</Pin>
+<Pin city="Fiumicino" name="Via dell Aeroporto di Fiumicino noleggio auto">Inleveren: Fiumicino Airport</Pin>
 </div>},
 {t:"s",icon:"🏠",h:"Verblijf",b:<div>
-<p><strong>Rome (5–8 juni, 3 nachten)</strong> — Jullie verblijf in het centrum. Locatie nog toevoegen zodra geboekt.</p>
+<p><strong>Rome (5–8 juni, 3 nachten)</strong> — Hotel Elite, Via Francesco Crispi 47, 00187 Roma. Vlakbij de Spaanse Trappen en Via Veneto.</p>
+<Pin city="Roma" name="Hotel Elite Roma Via Francesco Crispi">Verblijf Rome</Pin>
 <p><strong>Napoli (8–10 juni, 2 nachten)</strong> — Vico Gagliani a Santa Chiara 2, Historisch Centrum, 80134 Napels.</p>
 <Pin city="Napoli" name="Vico Gagliani a Santa Chiara 2 Napoli">Verblijf Napoli</Pin>
 <p><strong>Amalfikust (10–20 juni, 10 nachten)</strong> — Via Osvaldo Costabile 4, 84019 Vietri sul Mare.</p>
@@ -130,7 +133,7 @@ const DAYS = [
 ]},
 
 { id:0, date:"Vrijdag 5 juni", badge:"✈️ Reisdag", title:"Eindhoven → Roma", type:"travel", stay:"rome", flow:[
-{t:"s",icon:"✈️",h:"Vlucht & aankomst",b:<div><p>Vertrek om 9:00 vanuit Lent naar Nuenen, en om 11:00 op Eindhoven Airport zijn. Jullie vlucht vertrekt om 13:15. Twee uur later, rond 15:25, landen jullie op Rome Fiumicino.</p><p>Neem de Leonardo Express (32 min, €14 p.p.) naar Roma Termini, of een taxi (~€50 vast tarief). Check in, fris je op, loop de deur uit.</p><Pin city="Eindhoven">Eindhoven Airport</Pin><Pin city="Roma">Rome Fiumicino</Pin><Pin city="Roma">Leonardo Express Roma Termini</Pin></div>},
+{t:"s",icon:"✈️",h:"Vlucht & aankomst",b:<div><p>Vertrek om 9:00 vanuit Lent naar Nuenen, en om 11:00 op Eindhoven Airport zijn. Jullie vlucht vertrekt om 13:15. Twee uur later, rond 15:25, landen jullie op Rome Fiumicino.</p><p>Neem de Leonardo Express (32 min, €14 p.p.) naar Roma Termini, of een taxi (~€50 vast tarief). Hotel Elite ligt op Via Francesco Crispi, op loopafstand van de Spaanse Trappen — check in, fris je op, loop de deur uit.</p><Pin city="Eindhoven">Eindhoven Airport</Pin><Pin city="Roma">Rome Fiumicino</Pin><Pin city="Roma">Leonardo Express Roma Termini</Pin></div>},
 {t:"s",icon:"🌇",h:"Eerste avond",sub:"Vrij · geen plan nodig",b:<div><p>Wandel naar een plein. Bestel een Aperol Spritz. Kijk hoe Rome aan je voorbij trekt: stelletjes op Vespa's, obers die overladen dienbladen door smalle steegjes manoeuvreren. Morgen wordt de stad van jullie.</p></div>},
 {t:"d",items:[{n:"Trattoria Da Teo",d:"Stil plein Trastevere, klassiek Romeins.",p:"€20–35",c:"Roma Trastevere"},{n:"Taverna Trilussa",d:"Gezellig, gricia & tiramisu.",p:"€20–35",c:"Roma Trastevere"},{n:"Ivo a Trastevere",d:"Luidruchtige pizzeria, enorme porties.",p:"€10–18",c:"Roma Trastevere"}]},
 ]},
@@ -173,7 +176,7 @@ const DAYS = [
 ]},
 
 { id:5, date:"Woensdag 10 juni", badge:"🚗 Reisdag", title:"Auto huren & Vietri sul Mare", type:"travel", stay:"vietri", flow:[
-{t:"s",icon:"🚗",h:"Ochtend — Naar de kust",sub:"~60 km · 1 uur",b:<div><p>Auto ophalen in Napoli, via de A3 naar het zuiden. Na een uur vouwt de Golf van Salerno open. Vietri sul Mare — jullie thuisbasis voor tien dagen.</p></div>},
+{t:"s",icon:"🚗",h:"Middag — Auto ophalen & naar de kust",sub:"Ophalen 12:00 · ~60 km · 1 uur rijden",b:<div><p>Om 12:00 halen jullie de huurauto op bij het station Napoli Garibaldi — Corso Meridionale 60/62, twee minuten lopen van het Centraal Station. Via de A3 naar het zuiden. Na een uur vouwt de Golf van Salerno open. Vietri sul Mare — jullie thuisbasis voor tien dagen.</p><Pin city="Napoli" name="Corso Meridionale 60 Napoli Stazione Garibaldi">Autoverhuur Station Garibaldi</Pin></div>},
 {t:"s",icon:"🎨",h:"Middag — Vietri ontdekken",sub:"Vrij rondlopen · keramiek · strand",b:<div><p>Vietri is de keramiekhoofdstad van Italië. De koepel van de Duomo is majolica, de trappen van de Villa Comunale zijn betegeld, en in elke steeg zit een atelier met handbeschilderd aardewerk — vijf eeuwen ononderbroken traditie. Loop af naar Marina di Vietri voor je eerste duik.</p><Pin city="Vietri sul Mare">Duomo San Giovanni Battista</Pin><Pin city="Vietri sul Mare">Villa Comunale Vietri</Pin><Pin city="Vietri sul Mare">Marina di Vietri</Pin></div>},
 {t:"s",icon:"🌙",h:"Avond — Eerste diner op loopafstand",sub:"Avondwandeling",b:<div><p>Vanavond begint jullie ritueel: avondwandeling door het verlichte dorp naar een restaurant om de hoek. Warme straten, muziek in de verte. Je hoeft nergens heen — je bent er al.</p></div>},
 {t:"d",items:vD},
@@ -258,7 +261,7 @@ const DAYS = [
 ]},
 
 { id:15, date:"Zaterdag 20 juni", badge:"✈️ Vertrekdag", title:"Terug naar huis", type:"travel", stay:"vietri", flow:[
-{t:"s",icon:"🌅",h:"Ochtend — Afscheid",sub:"Vertrek uiterlijk 10:00",b:<div><p>Vlucht 15:40 vanuit Rome Fiumicino. Rit ~280 km, 3 uur. Vertrek uiterlijk 10:00. Auto inleveren vliegveld.</p><Pin city="Roma" name="Aeroporto di Fiumicino">Rome Fiumicino</Pin></div>},
+{t:"s",icon:"🌅",h:"Ochtend — Afscheid & vertrek",sub:"Vertrek uiterlijk 09:00 uit Vietri",b:<div><p>Jullie vlucht vertrekt om 15:40 vanuit Rome Fiumicino. De auto moet om 12:40 ingeleverd zijn (drie uur voor vertrek). De rit van Vietri naar Fiumicino is ~280 km, reken op 3 uur. Dat betekent: uiterlijk om 09:00 de deur uit, liefst eerder. Laatste ontbijt met zeezicht, koffers in de auto, en dan: ciao Amalfikust.</p><p><strong>Auto inleveren:</strong> Via dell'Aeroporto di Fiumicino, 00054. Volg de borden "Car Rental Return" op het vliegveld. Na het inleveren loop je naar de terminal voor inchecken.</p><Pin city="Fiumicino" name="Via dell Aeroporto di Fiumicino noleggio auto">Auto inleveren Fiumicino</Pin><Pin city="Roma" name="Aeroporto di Fiumicino">Rome Fiumicino Airport</Pin></div>},
 {t:"s",icon:"☀️",h:"Arrivederci",b:<div><p>Laatste ontbijt met zeezicht. De keramiek is ingepakt, de zonnebrand op. De Trevifontein bij zonsopgang, de sfogliatella in Napels, het kerkje boven Atrani, het Godenpad met Capri aan de horizon — het zit er allemaal in. Tot de volgende keer.</p></div>},
 ]},
 ];
@@ -281,7 +284,7 @@ const SUMS = {
   "12": "De wandeling van de vakantie. Op 500 meter hoogte langs kliffen met Capri aan de horizon, wilde bloemen en rotsformaties die voelen als een schilderij. Op de terugweg een verborgen inham met een brug erover.",
   "13": "Drie van de best bewaarde Griekse tempels ter wereld — 2.500 jaar oud, massief, mysterieus. En daarna de versste buffelmozzarella die je ooit zult proeven, letterlijk die ochtend gemaakt.",
   "14": "De laatste grote wandeling: een verborgen vallei achter Amalfi met watervallen, prehistorische varens en een microklimaat als een regenwoud. Of het stille binnenland in, waar geen toerist ooit komt.",
-  "15": "Laatste ontbijt met zeezicht. De keramiek is ingepakt, de zonnebrand op. Drie uur rijden naar het vliegveld, en dan — met een hoofd vol herinneringen — naar huis.",
+  "15": "Laatste ontbijt met zeezicht. De keramiek is ingepakt, de zonnebrand op. Om 09:00 de deur uit, drie uur rijden naar Fiumicino, auto inleveren om 12:40, vlucht om 15:40 — en dan met een hoofd vol herinneringen naar huis.",
 };
 
 function App() {
