@@ -32,7 +32,7 @@ const { useState, useRef, useEffect } = React;
 const gm = (n, c) => `https://www.google.com/maps/search/${encodeURIComponent(n + " " + c)}`;
 
 /* ── Design tokens ── */
-const C = { sage: "#B8C5B9", orange: "#E8913A", mauve: "#B8A0A8", dark: "#1A1A1A", sand: "#E8B88A", cream: "#FAF6F1", white: "#fff", muted: "#3D3D3D" };
+const C = { sage: "#B8C5B9", orange: "#E8913A", mauve: "#B8A0A8", dark: "#1A1A1A", sand: "#E8B88A", cream: "#FAF6F1", white: "#fff", muted: "#2A2A2A" };
 
 /* ── SVG line icons (hand-drawn style, rounded) ── */
 const sv = (d, s = 20) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
@@ -98,37 +98,37 @@ const vD = [{ n: "Re Mauri", d: "Zeezicht, vis, Campaanse wijn.", p: "€25–40
 const DAYS = [
 { id:-1, date:"Voor vertrek", badge:"📋 Checklist", title:"Checklist", type:"travel", stay:null, flow:[
 {t:"s",icon:"📋",h:"Vervoer",b:<div>
-<p><strong>✈️ Vliegtickets</strong> — Eindhoven → Rome Fiumicino, 5 juni 13:15. Terug: Rome Fiumicino → Eindhoven, 20 juni 15:40.</p>
-<p><strong>🚂 Treinkaartjes Rome vliegveld → centrum</strong> — Leonardo Express, Fiumicino → Roma Termini. €14 p.p., 32 min. Boek via Trenitalia of koop ter plekke.</p>
-<a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 6, background: "#fff", border: "1px solid #D4C4A8", borderRadius: 10, padding: "8px 14px", margin: "4px 0", fontSize: 15, fontWeight: 700, color: "#1B6B7D", textDecoration: "none" }}><span style={{ fontSize: 14 }}>🔗</span> Trenitalia.com — boek hier <span style={{ marginLeft: "auto", fontSize: 12, opacity: .4 }}>↗</span></a>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>✅ <strong>Vliegtickets</strong> — Geregeld. Eindhoven → Rome Fiumicino, 5 juni 13:15. Terug: 20 juni 15:40.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Treinkaartjes Rome vliegveld → centrum</strong> — Leonardo Express, Fiumicino → Roma Termini. €14 p.p., 32 min. Boek via Trenitalia of koop ter plekke.</p>
+<a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 6, background: "#fff", border: "1.5px solid #B8C5B9", borderRadius: 12, padding: "10px 16px", margin: "6px 0", fontSize: 17, fontWeight: 700, color: "#E8913A", textDecoration: "none" }}><span style={{ fontSize: 16 }}>🔗</span> Trenitalia.com — boek hier <span style={{ marginLeft: "auto", fontSize: 14, color: "#E8913A" }}>↗</span></a>
 <Pin city="Roma" name="Leonardo Express Roma Termini">Leonardo Express</Pin>
-<p><strong>🚗 Huurauto</strong> — Ophalen: woensdag 10 juni, 12:00, bij Napels Centraal Station Garibaldi. Adres: Corso Meridionale 60/62, Napoli 80143. Inleveren: zaterdag 20 juni, uiterlijk 12:40, bij Rome Fiumicino. Adres: Via dell'Aeroporto di Fiumicino, 00054. Let op: kies een klein model (smalle kustweg!). Check of one-way fee erbij zit. Verplicht: creditcard op naam van bestuurder.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>✅ <strong>Trein Rome → Napoli</strong> — Geregeld. 8 juni, 12:55 Roma Termini → 14:08 Napoli Centrale.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>✅ <strong>Huurauto</strong> — Geregeld. Ophalen: wo 10 juni, 12:00, Napels Station Garibaldi (Corso Meridionale 60/62). Inleveren: za 20 juni, uiterlijk 12:40, Rome Fiumicino.</p>
 <Pin city="Napoli" name="Corso Meridionale 60 Napoli Stazione Garibaldi">Ophalen: Station Garibaldi Napoli</Pin>
 <Pin city="Fiumicino" name="Via dell Aeroporto di Fiumicino noleggio auto">Inleveren: Fiumicino Airport</Pin>
 </div>},
 {t:"s",icon:"🏠",h:"Verblijf",b:<div>
-<p><strong>Rome (5–8 juni, 3 nachten)</strong> — Hotel Elite, Via Francesco Crispi 47, 00187 Roma. Vlakbij de Spaanse Trappen en Via Veneto.</p>
-<Pin city="Roma" name="Via Francesco Crispi 47 00187 Roma">Verblijf Rome</Pin>
-<p><strong>Napoli (8–10 juni, 2 nachten)</strong> — Vico Gagliani a Santa Chiara 2, Historisch Centrum, 80134 Napels.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>✅ <strong>Rome (5–8 juni, 3 nachten)</strong> — Hotel Elite, Via Francesco Crispi 47, 00187 Roma.</p>
+<Pin city="Roma" name="Via Francesco Crispi 47 00187 Roma">Hotel Elite, Roma</Pin>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>✅ <strong>Napoli (8–10 juni, 2 nachten)</strong> — Vico Gagliani a Santa Chiara 2, 80134 Napels.</p>
 <Pin city="Napoli" name="Vico Gagliani a Santa Chiara 2 Napoli">Verblijf Napoli</Pin>
-<p><strong>Amalfikust (10–20 juni, 10 nachten)</strong> — Via Osvaldo Costabile 4, 84019 Vietri sul Mare.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>✅ <strong>Amalfikust (10–20 juni, 10 nachten)</strong> — Via Osvaldo Costabile 4, 84019 Vietri sul Mare.</p>
 <Pin city="Vietri sul Mare" name="Via Osvaldo Costabile 4 Vietri sul Mare">Verblijf Vietri sul Mare</Pin>
 </div>},
 {t:"s",icon:"🎟️",h:"Tickets & reserveringen",b:<div>
-<p><strong>Cappella Sansevero, Napoli</strong> — Reserveer online, het is klein en altijd vol. Maandag 8 juni (ma = open, di = gesloten!).</p>
-<Pin city="Napoli">Cappella Sansevero</Pin>
-<p><strong>Villa Rufolo, Ravello</strong> — Tickets ter plekke, geen reservering nodig.</p>
-<p><strong>Villa Cimbrone, Ravello</strong> — Tickets ter plekke.</p>
-<p><strong>Valle delle Ferriere reservaat</strong> — €5 p.p. contant betalen bij ingang. Open 10:00–15:00.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>Alles ter plekke te kopen — geen vooraf-reserveringen nodig.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Villa Rufolo, Ravello</strong> — Tickets ter plekke.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Villa Cimbrone, Ravello</strong> — Tickets ter plekke.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Valle delle Ferriere reservaat</strong> — €5 p.p. contant betalen bij ingang. Open 10:00–15:00.</p>
 </div>},
 {t:"s",icon:"🧳",h:"Inpakken — niet vergeten",b:<div>
-<p><strong>Wandelschoenen</strong> — Stevige zool, ingeslopen. Voor alle kustpaden en het Godenpad essentieel.</p>
-<p><strong>Waterflessen</strong> — Hervulbaar, minimaal 1 liter p.p. Overal fonteintjes om bij te vullen.</p>
-<p><strong>Zonnebrand + pet</strong> — Juni = 30-35°C, weinig schaduw op wandelpaden.</p>
-<p><strong>Paspoort/ID</strong> — Voor de vlucht en voor de treinkaartjes op naam.</p>
-<p><strong>Rijbewijs + creditcard</strong> — Voor de huurauto. Creditcard moet op naam bestuurder staan.</p>
-<p><strong>Contant geld</strong> — Valle delle Ferriere reservaat accepteert alleen cash. Verder handig voor kleine parkeerautomaten en straatkraampjes.</p>
-<p><strong>Dunne jas/trui</strong> — Voor de Valle delle Ferriere (koeler microklimaat) en avonden op de kust.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Wandelschoenen</strong> — Stevige zool, ingeslopen. Voor alle kustpaden en het Godenpad essentieel.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Waterflessen</strong> — Hervulbaar, minimaal 1 liter p.p. Overal fonteintjes om bij te vullen.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Zonnebrand + pet</strong> — Juni = 30-35°C, weinig schaduw op wandelpaden.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Paspoort/ID</strong> — Voor de vlucht.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Rijbewijs + creditcard</strong> — Voor de huurauto. Creditcard moet op naam bestuurder staan.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Contant geld</strong> — Valle delle Ferriere reservaat accepteert alleen cash. Handig voor parkeerautomaten en straatkraampjes.</p>
+<p style={{ fontSize: 21, color: "#1A1A1A", lineHeight: 1.8 }}>⬜ <strong>Dunne jas/trui</strong> — Voor de Valle delle Ferriere (koeler microklimaat) en avonden op de kust.</p>
 </div>},
 ]},
 
@@ -150,6 +150,7 @@ const DAYS = [
 { id:2, date:"Zondag 7 juni", badge:"⛲ Dag 2", title:"Panorama's, geheime hoekjes & Gianicolo", type:"full", stay:"rome", flow:[
 {t:"s",icon:"🌅",h:"Ochtend — Verborgen pleinen",sub:"Vrij rondlopen · ~2,5 km",b:<div><p>Zondagochtend, de stad slaapt. Het Pantheon is gratis en om 8 uur bijna leeg — het gat in het dak werpt een lichtbundel die langzaam over de vloer beweegt. Via Piazza Navona naar Arco degli Acetari: door een naamloos poortje, en je staat in een verborgen binnenplaats vol bloempotten. Via Giulia met de mysterieuze Mascherone-fontein.</p><Pin city="Roma">Pantheon</Pin><Pin city="Roma">Piazza Navona</Pin><Pin city="Roma" name="Arco degli Acetari Roma">Arco degli Acetari</Pin><Pin city="Roma" name="Via Giulia Roma">Via Giulia</Pin><Pin city="Roma" name="Fontana del Mascherone Roma">Mascherone-fontein</Pin></div>},
 {t:"s",icon:"🏔️",h:"Late ochtend — Gianicolo-heuvel",sub:"Wandeling · beste gratis panorama",b:<div><p>Het mooiste gratis uitzicht over Rome. Onderweg de imposante Fontana dell'Acqua Paola. Bovenop: monument van Garibaldi, en om 12:00 een kanonschot — traditie sinds 1847.</p><Pin city="Roma" name="Fontana dell'Acqua Paola Roma">Fontana dell'Acqua Paola</Pin><Pin city="Roma" name="Gianicolo Roma">Gianicolo-heuvel</Pin></div>},
+{t:"s",icon:"⛪",h:"Begin middag — Sint-Pietersplein",sub:"Vrij rondlopen · 15 min lopen vanaf Gianicolo",b:<div><p>Vanaf de Gianicolo loop je in een kwartier naar beneden richting Vaticaanstad. Het Sint-Pietersplein is overweldigend: de gigantische colonnade van Bernini die je omarmt, de koepel van de Sint-Pietersbasiliek erachter. Je hoeft niet naar binnen of in een rij te staan — gewoon op het plein zijn, de sfeer opzuigen, de omvang tot je laten doordringen. Gratis, geen ticket nodig, altijd toegankelijk.</p><Pin city="Roma" name="Piazza San Pietro Vaticano">Sint-Pietersplein</Pin><Pin city="Roma" name="Basilica di San Pietro Vaticano">Sint-Pietersbasiliek</Pin></div>},
 {t:"l",items:[{n:"Forno Campo de' Fiori",d:"Legendarische pizza bianca.",p:"€5–10",c:"Roma"},{n:"Felice a Testaccio",d:"Legendarische cacio e pepe.",p:"€20–35",c:"Roma Testaccio"},{n:"Emma Pizzeria",d:"Stijlvol bij Campo de' Fiori.",p:"€12–22",c:"Roma"},{n:"Armando al Pantheon",d:"Sinds 1961. Reserveer!",p:"€20–35",c:"Roma"},{n:"Trattoria Lilli",d:"Lokaal bij Piazza Navona.",p:"€18–30",c:"Roma"}]},
 {t:"s",icon:"🛍️",h:"Middag — Testaccio of Coppedè",sub:"Vrij rondlopen",b:<div><p><strong>Testaccio:</strong> de lokaalste wijk, de Testaccio-markt is een foodie-paradijs. <strong>Coppedè:</strong> surrealistische Art Nouveau-wijk, gotische torens, de Fontein van de Kikkers waar de Beatles ooit in sprongen.</p><Pin city="Roma" name="Mercato Testaccio Roma">Testaccio-markt</Pin><Pin city="Roma" name="Quartiere Coppedè Roma">Quartiere Coppedè</Pin></div>},
 {t:"s",icon:"🌙",h:"Avond — Aventijn & sleutelgat",sub:"Zonsondergang",b:<div><p>Gluur door het sleutelgat bij Piazza dei Cavalieri di Malta: Sint-Pieter's koepel perfect ingekaderd. De Giardino degli Aranci met uitzicht over Rome bij zonsondergang.</p><Pin city="Roma" name="Piazza dei Cavalieri di Malta Roma">Het sleutelgat</Pin><Pin city="Roma" name="Giardino degli Aranci Roma">Giardino degli Aranci</Pin><Pin city="Roma" name="Via Francesco Crispi 47 00187 Roma">Hotel Elite</Pin></div>},
@@ -271,7 +272,7 @@ const SUMS = {
   "-1": "Alles wat je nog moet regelen vóór vertrek: treinkaartjes, huurauto, tickets reserveren en de inpaklijst.",
   "0": "De reis begint! Vliegen naar Rome, met de trein naar het centrum, en de eerste avond ontdekken wat het betekent om op een Italiaans plein te zitten met een Aperol in je hand.",
   "1": "Een dag vol verborgen pareltjes: fonteinen die bijna niemand kent, een geheim Art Nouveau-binnenplaatsje, picknicken in het groenste park van Rome, vintage shoppen in Monti, en 's avonds verdwalen in de sfeervolste wijk van de stad.",
-  "2": "Het Pantheon als de stad nog slaapt, verborgen binnenplaatsjes vol bloempotten, het mooiste gratis panorama van Rome vanaf de Gianicolo, en bij zonsondergang door het beroemde sleutelgat gluren op de Aventijn.",
+  "2": "Het Pantheon als de stad nog slaapt, verborgen binnenplaatsjes vol bloempotten, het mooiste gratis panorama van Rome vanaf de Gianicolo, en dan doorlopen naar het overweldigende Sint-Pietersplein. Bij zonsondergang door het beroemde sleutelgat gluren op de Aventijn.",
   "3": "De laatste ochtend in Rome — rustig uitlopen, bagage bij het hotel, nog één espresso op een plein. Dan de sneltrein naar Napels, waar alles anders is: rauwe energie, pizza, en zonsondergang boven de baai.",
   "4": "Een dag dwars door het echte Napels: street art en Maradona-muurschilderingen in de Sanità, handgemaakte kerststallen in een smal steegje, gefrituurde zeevruchten uit een papieren puntzak, en 's avonds de verlichte kust langs wandelen.",
   "5": "Auto ophalen en voor het eerst de kust zien: de Golf van Salerno die openvouwt, en dan Vietri — jullie thuisbasis voor tien dagen. Keramiekwinkels, betegelde trappen, eerste duik in zee, eerste diner op loopafstand.",
@@ -401,7 +402,7 @@ function App() {
       {/* Header */}
       <div style={{ background: isTr ? `linear-gradient(135deg, ${C.sage}, ${C.mauve})` : `linear-gradient(135deg, ${C.orange}, ${C.sand})`, padding: "18px 18px 16px", flexShrink: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontFamily: "system-ui,sans-serif", fontSize: 12, letterSpacing: 2, textTransform: "uppercase", color: C.dark, opacity: .5 }}>{d.date}</div>
+          <div style={{ fontFamily: "system-ui,sans-serif", fontSize: 14, letterSpacing: 2, textTransform: "uppercase", color: C.dark, opacity: .5 }}>{d.date}</div>
           <button onClick={() => setView("splash")} style={{ background: "rgba(42,42,42,0.15)", border: "none", borderRadius: 12, padding: "8px 14px", cursor: "pointer", color: C.white, display: "flex", alignItems: "center" }}><Icon name="🏠" size={20} /></button>
         </div>
         <div style={{ fontSize: 32, fontWeight: 800, lineHeight: 1.2, marginTop: 6, color: C.dark }}>{d.title}</div>
@@ -416,7 +417,7 @@ function App() {
         {stay && <Stay {...stay} />}
 
         {d.flow?.map((block, i) => {
-          if (block.t === "s") return <div key={i}><H icon={block.icon} sub={block.sub}>{block.h}</H><div style={{ fontSize: 21, lineHeight: 1.8, color: C.dark }}>{block.b}</div></div>;
+          if (block.t === "s") return <div key={i}><H icon={block.icon} sub={block.sub}>{block.h}</H><div style={{ fontSize: 22, lineHeight: 1.85, color: C.dark }}>{block.b}</div></div>;
           if (block.t === "l") return <Meal key={i} type="lunch" items={block.items} />;
           if (block.t === "d") return <Meal key={i} type="dinner" items={block.items} />;
           return null;
